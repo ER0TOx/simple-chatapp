@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --darker: hsl(0, 0%, 5%); 
+    --dark: hsl(0, 0%, 10%);
+    --light: hsl(0, 0%, 95%);
+    --gray: rgba(60,60,60,0.75);
+    --hover-green: #28ff65;
+    --public-color: #78ff9a;
+
+    --default-img: url('https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2hhdHxlbnwwfHwwfHx8MA%3D%3D');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Navigator bar */
+.navbar-group {
+    background-color: var(--light);
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 0 30px 5px rgba(0,0,0,0.3);
+}
+
+.navbar-title {
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.navbar-list {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar-group a{
+    text-decoration: none;
+    color: var(--dark);
+}
+
+.navbar-group li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.navbar-sign {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--dark);
+    color: var(--light);
+    padding: 0 10px;
+    height: 60%;
+    border-radius: 30px;
+}
+
+.navbar-sign a{
+    color: var(--light);
+}
+
+/* Change theme */
+#change-theme {
+    border: none;
+    background: transparent;
+    font-size: 1.25rem;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* Header */
+.header-group {
+    padding: 50px;
+    text-align: center;
+}
+
+.header-head {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.header-article {
+    color: var(--gray);
+}
+
+/* Search */
+.search-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search {
+    border: 1px solid ;
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    width: 50%;
+    height: 50px;
+    overflow: hidden;
+    border-radius: 50px;
+}
+
+.search input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-icon ion-icon {
+    font-size: 1.75rem;
+    vertical-align: center;
+    text-align: center;
+    margin: 10px 15px;
+}
+
+
+/* Chatrooms */
+.ct-text {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+    padding: 0 50px;
+    margin: 20px 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Cards */
+.ct-card-group {
+    padding: 0 50px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.ct-cards {
+    background-color: var(--light);
+    width: 250px;
+    height: 350px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 5px 5px rgba(0,0,0,0.3  );
+    cursor: pointer;
+}
+
+.room-image {
+    background: var(--default-img);
+    background-size: cover;
+    background-position: center;
+    height: 55%;
+    border-radius: 0 0 30%;
+}
+
+.room-title {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 5px 0;
+}
+
+.room-description {
+    height: 25%;
+    font-size: 0.8rem;
+    overflow: hidden;
+    display: block;
+    background: linear-gradient(to bottom, var(--dark), transparent);
+    color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.room-status {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    height: 7%;
+}
+
+.room-text {
+    color: var(--dark);
+    padding: 0 5px;
+}
+
+/* Status */
+.room-status {
+    margin: 0 5px;
+}
+
+.room-status-access {
+    background-color: var(--public-color);
+    border: 1px solid var(--light);
+    height: 100%;
+    border-radius: 30px;
+    padding: 0 10px;
+}
+
+/* Footer */
+.footer-group {
+    width: 100%;
+    height: 100px;
+}
