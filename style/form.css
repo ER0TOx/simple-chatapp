@@ -1,0 +1,134 @@
+@import "landscape.css";
+
+:root {
+    --angle: 0deg;
+}
+
+.create-chatroom {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.create-chatroom form {
+    width: 50%;
+}
+
+.create-input input {
+    background-color: var(--light);
+    border: 1px solid var(--dark);
+    border-radius: 10px;
+    outline: none;
+    padding: 0 10px;
+    margin: 10px 0;
+    height: 40px;
+    width: 100%;
+    color: var(--dark);
+    box-shadow: 5px 5px 10px 0 var(--dark-low-opacity);
+
+    transition: all .3s ease;
+}
+
+.create-input input:focus-within {
+    box-shadow: 5px 5px 20px 0 var(--dark-low-opacity);
+}
+
+.create-access {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#chatroom-submit {
+    cursor: pointer;
+    background-color: seagreen;
+    color: white;
+}
+
+
+#chatroom-submit:hover {
+    font-size: 1.01rem;
+    font-weight: 500;
+    background-color: rgb(56, 169, 105);
+}
+
+#chatroom-submit.blue {
+    cursor: pointer;
+    background-color: rgb(0, 0, 128);
+    color: white;
+}
+
+#chatroom-submit.blue:hover {
+    font-size: 1.01rem;
+    font-weight: 500;
+    background-color: rgb(56, 82, 169);
+}
+
+
+.create-submit {
+    position: relative;
+}
+
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.create-submit.green::after, .create-submit.green::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 5px;
+    height: 65%;
+    border-radius: 10px;
+    background-image: conic-gradient(from var(--angle), green, rgb(0, 172, 0), rgb(0, 214, 0), rgb(0, 180, 0), rgb(0, 169, 0), green);
+    opacity: 0;
+    filter: blur(0.7rem);
+
+    animation: 1s spin linear infinite;
+    transition: all .75s ease;
+}
+
+.create-submit.blue::after, .create-submit.blue::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 5px;
+    height: 65%;
+    border-radius: 10px;
+    background-image: conic-gradient(from var(--angle), blue, rgb(0, 0, 172), rgb(0, 0, 214), rgb(0, 0, 180), rgb(0, 0, 169), blue);
+    opacity: 0;
+    filter: blur(0.7rem);
+
+    animation: 1s spin linear infinite;
+    transition: all .75s ease;
+}
+
+.create-submit:hover::after, .create-submit:hover::before {
+    opacity: 1;
+}
+
+#password {
+    display: none;
+}
+
+@keyframes spin {
+    from {
+        --angle: 0deg;
+    }
+    to {
+        --angle: 360deg;
+    }   
+ }
