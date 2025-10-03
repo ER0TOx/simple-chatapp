@@ -1,3 +1,10 @@
+<?php
+
+    session_start();
+    require_once "database.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,20 +20,20 @@
         <div class="navbar-title">Simple Chatapp</div>
         <ul class="navbar-list">
             <li>
-                <a href="index.html">Home</a>
+                <a href="index.php">Home</a>
             </li>
             <li>
                 <a href="#">Create</a>
             </li>
             <li>
-                <a href="join.html">Join</a>
+                <a href="join.php">Join</a>
             </li>
             <li>
                 <button id="change-theme"><ion-icon name="sunny"></ion-icon></button>
             </li>
         </ul>
         <div class="navbar-sign">
-            <a href="#">Sign Up</a>
+            <a href="signup.php">Sign Up</a>
         </div>
     </div>
 
@@ -36,17 +43,17 @@
     </div>
 
     <div class="create-chatroom">
-        <form action="" method="">
+        <form action="database_create_room.php" method="post">
             <div class="create-input">
                 <input type="text" name="chatroom-name" placeholder="Name" required>
             </div>
             <div class="create-access">
                 <div class="create-access-input">
-                    <input type="radio" name="access" id="access-public" checked>
+                    <input type="radio" name="access" id="access-public" value="public" checked>
                     <label for="access-public">Public</label>
                 </div>
                 <div class="create-access-input">
-                    <input type="radio" name="access" id="access-private">
+                    <input type="radio" name="access" id="access-private" value="private">
                     <label for="access-private">Private</label>
                 </div>
             </div>
@@ -59,10 +66,22 @@
             <div class="create-input">
                 <input type="text" name="chatroom-max" placeholder="Maximum" required>
             </div>
+            <div class="create-input">
+                <textarea name="chatroom-desc" placeholder="Description"></textarea>
+            </div>
             <div class="create-input create-submit green">
                 <input type="submit" value="Create" name="chatroom-submit" id="chatroom-submit">
             </div>
         </form>
+
+        <div class="alert">
+            <?php
+                if (isset($_SESSION['error'])) {
+                    echo "<p>". $_SESSION['error'] ."</p>";
+                    unset($_SESSION['error']);
+                }
+            ?>
+        </div>
     </div>
 
     <script src="js/create.js"></script>

@@ -30,6 +30,25 @@
     transition: all .3s ease;
 }
 
+[name='chatroom-desc'] {
+    margin: 10px 0;
+    background-color: var(--light);
+    color: var(--dark);
+    resize: vertical;
+    border: 1px solid var(--dark);
+    border-radius: 3px;
+    width: 100%;
+    box-shadow: 5px 5px 10px 0 var(--dark-low-opacity);
+    outline: none;
+    padding: 5px;
+
+    transition: all .3s ease;
+}
+
+[name='chatroom-desc']:focus-within {
+    box-shadow: 5px 5px 20px 0 var(--dark-low-opacity);
+}
+
 .create-input input:focus-within {
     box-shadow: 5px 5px 20px 0 var(--dark-low-opacity);
 }
@@ -124,6 +143,7 @@
     display: none;
 }
 
+/* Animation */
 @keyframes spin {
     from {
         --angle: 0deg;
@@ -132,3 +152,9 @@
         --angle: 360deg;
     }   
  }
+
+/* Alert */
+.alert p{
+    font-size: 0.9rem;
+    color: brown;
+}

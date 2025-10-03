@@ -20,6 +20,7 @@ CREATE TABLE chatroom(
     public BOOLEAN,
     password VARCHAR(255),
     image TEXT,
+    description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY(chatroomid),

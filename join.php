@@ -13,10 +13,10 @@
         <div class="navbar-title">Simple Chatapp</div>
         <ul class="navbar-list">
             <li>
-                <a href="index.html">Home</a>
+                <a href="index.php">Home</a>
             </li>
             <li>
-                <a href="create.html">Create</a>
+                <a href="create.php">Create</a>
             </li>
             <li>
                 <a href="#">Join</a>
@@ -26,7 +26,7 @@
             </li>
         </ul>
         <div class="navbar-sign">
-            <a href="#">Sign Up</a>
+            <a href="signup.php">Sign Up</a>
         </div>
     </div>
 

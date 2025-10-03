@@ -1,2 +1,5 @@
 .env
 temp.txt
+composer.json
+composer.lock
+vender

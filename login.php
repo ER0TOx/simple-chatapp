@@ -1,3 +1,10 @@
+<?php
+
+    session_start();
+    require_once "database.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +17,7 @@
     
     <div class="signup-group">
         <div class="header">Log In</div>
-        <form action="" method="">
+        <form action="database_login.php" method="post">
             <div class="signup-form-input">
                 <input type="text" name="username" id="username" placeholder="Username" required>
                 <ion-icon name="person-circle"></ion-icon>
@@ -23,6 +30,18 @@
                 <input type="checkbox" name="remember" id="remember">
                 <label for="remember">Remember me</label>
             </div>
+
+            <!-- Notification -->
+            <?php if (isset($_SESSION['error'])) { ?>
+                <div class="notify">
+                    <?php
+                        echo $_SESSION['error'];
+                        unset($_SESSION['error']);
+                    ?>
+                    
+                </div>
+            <?php } ?>
+
             <div class="signup-form-input-submit">
                 <span class="signup-input-submit">
                     <input type="submit" value="Login" id="submit">
@@ -30,7 +49,7 @@
             </div>
         </form>
         <div class="goto-login">
-            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            <p>Don't have an account? <a href="signup.php">Sign up</a></p>
         </div>
     </div>
 

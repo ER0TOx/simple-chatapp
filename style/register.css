@@ -160,7 +160,6 @@ body {
     color:#54bdff;
 }
 
-/* Animation */
 @property --angle{
     syntax: "<angle>";
     initial-value: 0deg;
@@ -191,6 +190,15 @@ body {
     opacity: 1;
 }
 
+/* PHP Session */
+.notify {
+    padding: 5px 0;
+    color: rgb(255, 65, 65);
+    font-size: .75rem;
+}
+
+
+/* Animation */
 @keyframes spin {
     from {
         --angle: 0deg;

@@ -11,6 +11,7 @@
     --gray: rgba(60,60,60,0.75);
     --hover-green: #28ff65;
     --public-color: #78ff9a;
+    --private-color: #7a78ff;
 
     --gradient: linear-gradient(to bottom, rgb(68, 218, 255), var(--dark));
 
@@ -301,6 +302,9 @@ body.dark .navbar-group {
     border-radius: 30px;
     padding: 0 10px;
     color: black;
+}
+.room-status-access.room-status-private {
+    background-color: var(--private-color);
 }
 
 /* Footer */
