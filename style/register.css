@@ -1,0 +1,201 @@
+@import "landscape.css";
+
+:root {
+    --angle: 0deg;
+    --bg-img: linear-gradient(to bottom right, rgb(51, 51, 255), #54bdff, #abfff8);
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--dark);
+    background-color: var(--light);
+}
+
+/* Title */
+.signup-group .header {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+/* Form */
+.signup-group {
+    background: transparent;
+    background-color: var(--light);
+    padding: 10px;
+    border-radius: 2px;
+    padding: 20px 20px;
+    width: 400px;
+    box-shadow: 0 0 100px 5px var(--dark-low-opacity);
+    opacity: 0;
+
+    animation: .3s fadein ease forwards;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Remember checkbox */
+.signup-remember{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.signup-remember input, .signup-remember label {
+    margin: 0 5px;
+}
+
+
+.signup-remember label {
+    font-size: .8rem;
+    white-space: nowrap;
+}
+
+/* Other input */
+.signup-form-input {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    height: 40px;
+    padding: 0 5px;
+    overflow: hidden;
+    border: none;
+    border-radius: 15px;
+    position: relative;
+}
+
+.signup-form-input::after {
+    background-color: var(--dark-low-opacity);
+    content: '';
+    position: absolute;
+    height: 10px;
+    width: 100%;
+    top: 90%;
+}
+
+.signup-form-input::before {
+    background-color: rgba(0, 184, 184, 0.352);
+    content: '';
+    position: absolute;
+    height: 10px;
+    width: 0%;
+    top: 90%;
+
+    transition: all .3s ease;
+}
+
+.signup-form-input:focus-within::before {
+    width: 100%;
+}
+
+.signup-form-input input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    color: var(--dark);
+}
+
+.signup-form-input ion-icon {
+    font-size: 1.5rem;
+}
+
+/* Submit input */
+.signup-input-submit input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+}
+
+#submit {
+    background-color: seagreen;
+    margin-top: 40px;
+    cursor: pointer;
+    color: white;
+}
+
+#submit:hover {
+    font-weight: 700;
+    background-color: rgb(59, 182, 112);
+}
+
+.signup-input-submit {
+    position: relative;
+}
+
+/* Goto login page */
+.goto-login {
+    margin: 10px 0;
+}
+
+.goto-login p {
+    text-align: center;
+    font-size: .75rem;
+    color: var(--dark);
+}
+
+.goto-login a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.goto-login a:hover {
+    color:#54bdff;
+}
+
+/* Animation */
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.signup-input-submit::after, .signup-input-submit::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 5px;
+    height: 100%;
+    border-radius: 10px;
+    background-image: conic-gradient(from var(--angle), rgb(0, 128, 66), rgb(0, 172, 66), rgb(0, 214, 66), rgb(0, 180, 66), rgb(0, 169, 66), rgb(0, 128, 66));
+    opacity: 0;
+    filter: blur(0.7rem);
+
+    animation: 1s spin linear infinite;
+    transition: all .75s ease;
+}
+
+.signup-input-submit:hover::after, .signup-input-submit:hover::before {
+    opacity: 1;
+}
+
+@keyframes spin {
+    from {
+        --angle: 0deg;
+    }
+    to {
+        --angle: 360deg;
+    }   
+ }
