@@ -1,3 +1,16 @@
+<?php
+
+    session_start();
+
+    if (!isset($_SESSION['username'])) {
+        header('location: signup.php');
+        exit();
+    }
+
+    require_once "database.php";
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
