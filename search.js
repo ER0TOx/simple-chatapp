@@ -1,6 +1,7 @@
 /* search & display card */
 const search = document.getElementById('search-input');
 const card_group = document.getElementsByClassName('ct-card-group')[0];
+const card_count = document.getElementById('card-count');
 
 function createCard(item) {
     const access_val = item.public ? 'public' : 'private';
@@ -54,6 +55,10 @@ function createCard(item) {
     image.style.backgroundSize = 'cover';
     image.style.backgroundPosition = 'center';
 
+    card.addEventListener('click', () => {
+        window.location.href = `chatroom.php?id=${item.chatroomid}`;
+    });
+
     return card;
 }
 
@@ -71,6 +76,7 @@ function searchData(value) {
     .then(response => response.json())
     .then(data => {
         card_group.innerHTML = '';
+        card_count.innerText = data.length;
 
         if (data.length > 0){
             data.forEach(item => {

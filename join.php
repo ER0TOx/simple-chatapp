@@ -49,7 +49,7 @@
     </div>
 
     <div class="create-chatroom">
-        <form action="" method="">
+        <form action="database_join.php" method="post">
             <div class="create-input">
                 <input type="text" name="chatroom-name" placeholder="Name" required>
             </div>
@@ -60,6 +60,15 @@
                 <input type="submit" value="Join" name="chatroom-submit" id="chatroom-submit" class="blue">
             </div>
         </form>
+
+        <div class="alert">
+            <?php
+                if (isset($_SESSION['error'])) {
+                    echo "<p>". $_SESSION['error'] ."</p>";
+                    unset($_SESSION['error']);
+                }
+            ?>
+        </div>
     </div>
 
     <script src="js/navbar.js"></script>

@@ -121,7 +121,7 @@
             <div class="chatrooms">
                 <div class="ct-text chatrooms-text">
                     <span>Chatrooms</span>
-                    <span>0</span>
+                    <span id="card-count">0</span>
                 </div>
                 <!-- Chatroom cards -->
                 <div class="ct-card-group">
@@ -138,7 +138,6 @@
     </div>
     
     <script src="search.js"></script>
-    <script src="js/card.js"></script>
     <script src="js/navbar.js"></script>
     <script src="js/theme-load.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
