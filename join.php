@@ -2,7 +2,7 @@
 
     session_start();
 
-    if (!isset($_SESSION['username'])) {
+    if (!isset($_SESSION['userid'])) {
         header('location: signup.php');
         exit();
     }
@@ -38,9 +38,7 @@
                 <button id="change-theme"><ion-icon name="sunny"></ion-icon></button>
             </li>
         </ul>
-        <div class="navbar-sign">
-            <a href="signup.php">Sign Up</a>
-        </div>
+        <?php include_once 'profile_display.php'; ?>
     </div>
 
     <div class="header-group">
@@ -71,7 +69,7 @@
         </div>
     </div>
 
-    <script src="js/navbar.js"></script>
+    <script src="navbar.js"></script>
     <script src="js/theme-load.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
