@@ -40,6 +40,9 @@
             $stmt->bindParam(":image", $default_image_url);
             $stmt->execute();
 
+            $check->execute();
+            $row = $check->fetch(PDO::FETCH_ASSOC);
+
             /* Save profile */
             $_SESSION['username'] = $row['username'];
             $_SESSION['nickname'] = $row['nickname'];
