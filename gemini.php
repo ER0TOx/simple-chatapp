@@ -36,10 +36,9 @@ class gemini {
         $result = json_decode($response, true);
 
         if (isset($result['candidates'][0]['content']['parts'][0]['text'])) {
-            echo $result['candidates'][0]['content']['parts'][0]['text'] . "\n";
-        } else {
-            echo print_r($result, true) . "\n";
+            return $result['candidates'][0]['content']['parts'][0]['text'] . "\n";
         }
+        return $result;
     }
 
 

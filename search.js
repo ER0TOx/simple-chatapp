@@ -36,7 +36,8 @@ function createCard(item) {
     desc.textContent = item.description;
     access.textContent = access_val.toUpperCase();
     id.textContent = `#${item.chatroomid}`;
-    max.textContent = `${'0'}/${item.maximum}`;
+    max.textContent = `${item.user_count}/${item.maximum}`;
+    
 
     /* Append Child */
     status.appendChild(access);

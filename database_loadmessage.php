@@ -14,7 +14,7 @@
 
     try {
 
-        $stmt = $db->prepare('SELECT * FROM chat INNER JOIN user ON chat.userid = user.userid WHERE chatroomid = :chatroomid AND chatid > :lastid;');
+        $stmt = $db->prepare('SELECT * FROM chat INNER JOIN user ON chat.userid = user.userid WHERE chatroomid = :chatroomid AND chatid > :lastid');
         $stmt->bindParam(':chatroomid', $roomid);
         $stmt->bindParam(':lastid', $lastid);
         $stmt->execute();

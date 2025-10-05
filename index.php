@@ -38,7 +38,7 @@
 
     <div class="content">
         <div class="header-group">
-            <div class="header-head">Easy Fast Creative</div>
+            <div class="header-head">The simplest chatroom in the universe!</div>
             <div class="header-article">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quis corrupti amet earum, et officiis, praesentium, soluta harum minima facere tempora atque est sit! Deserunt aspernatur culpa deleniti molestias, facere cumque?</div>
         </div>
 
@@ -51,7 +51,7 @@
                 </div>
                 <input type="text" name="search" id="search-input" placeholder="Search chatrooms...">
             </div>
-            <div class="search-option">
+            <!-- <div class="search-option">
                 <div class="search-option-input">
                     <input type="radio" name="access" value="all" id="search-option-radio-all" checked>
                     <label for="search-option-radio-all">All</label>
@@ -64,7 +64,7 @@
                     <input type="radio" name="access" value="private" id="search-option-radio-private">
                     <label for="search-option-radio-private">Private</label>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <div class="chatroom-group">

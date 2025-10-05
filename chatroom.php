@@ -44,11 +44,11 @@
     <div class="chatroom">
         <div class="user-group">
             
-            <div class="user-status">
-                <p><?php echo '.../'. $room_data['maximum']; ?></p>
+            <!-- <div class="user-status">
+                <p></p>
             </div>
-            <hr>
-            <div class="user owner">
+            <hr> -->
+            <!-- <div class="user owner">
                 <span class="profile"></span>
                 <span class="username">Exma</span>
                 <span class="owner-tag">(Owner)</span>
@@ -68,7 +68,7 @@
             <div class="user">
                 <div class="profile"></div>
                 <div class="username">GOD</div>
-            </div>
+            </div> -->
 
         </div>
         <div class="chat-group">
@@ -148,7 +148,8 @@
                 message.value = '';
             }
         });
-
+        
+        /* Real-time message display */
         function addMessage(msg, name, time, align) {
             const messageGroup = document.querySelector('.message-group');
     
@@ -217,9 +218,180 @@
 
         loadMessage();
         setInterval(loadMessage, 1000);
+        
+        /* Real-time user display */
+        const userGroup = document.querySelector('.user-group');
+        function addUser(name, imgurl, role) {
+
+            const userbox = document.createElement('div');
+            userbox.classList.add('user');
+            let tag;
+            if (role == 'owner') {
+                userbox.classList.add('owner');
+                tag = document.createElement('span');
+                tag.classList.add('owner-tag');
+                tag.innerText = '(Owner)';
+            }
+
+            const profileimg = document.createElement('span');
+            profileimg.classList.add('profile');
+            profileimg.style.background = `url(\"${imgurl}\")`;
+            profileimg.style.backgroundSize = 'cover';
+            profileimg.style.backgroundPosition = 'center';
+
+            const username = document.createElement('span');
+            username.classList.add('username');
+            username.innerText = name;
+
+            userbox.appendChild(profileimg);
+            userbox.appendChild(username);
+            if (role == 'owner') userbox.appendChild(tag);
+
+            userGroup.appendChild(userbox);
+        }
+
+        function loadUser() {
+            const fdata = new FormData();
+            fdata.append('roomid', <?php echo $roomid; ?>);
+            fdata.append('userid', <?php echo $userid; ?>);
+            fdata.append('action', 'load');
+
+            fetch('database_member.php', {
+                method: 'POST',
+                body: fdata
+            })
+            .then(response => response.json())
+            .then(data => {
+                userGroup.innerHTML = '';
+
+                /* Add user count */
+                const max = document.createElement('div');
+                max.classList.add('user-status');
+
+                const p_tag = document.createElement('p');
+                p_tag.innerText = `${data.data.length}/${data.data[0]['maximum']}`;
+                
+                max.appendChild(p_tag);
+                userGroup.appendChild(max);
+                userGroup.appendChild(document.createElement('hr'));
+
+                /* Add user list */
+                data.data.forEach(item => {
+                    let role = '';
+                    if (<?php echo $userid; ?> == item['ownerid'])
+                        role = 'owner';
+
+                    if (item['status'] == 'active') {
+                        addUser(item['nickname'], item['userimage'], role);
+                    }
+                });
+
+            })
+            .catch(error => {
+                console.log(error);
+            });
+        }
+
+        function joinRoom() {
+            const fdata = new FormData();
+            fdata.append('roomid', <?php echo $roomid; ?>);
+            fdata.append('userid', <?php echo $userid; ?>);
+            fdata.append('action', 'active');
+
+            fetch('database_member.php', {
+                method: 'POST',
+                body: fdata
+            })
+            .then(response => response.json())
+            .then(data => {
+
+                /* console.log(data.message); */
+
+            })
+            .catch(error => {
+                console.log(error);
+            });
+        }
+        
+        function leftRoom() {
+            const fdata = new FormData();
+            fdata.append('roomid', <?php echo $roomid; ?>);
+            fdata.append('userid', <?php echo $userid; ?>);
+            fdata.append('action', 'left');
+            
+            navigator.sendBeacon('database_member.php', fdata);
+        }
+
+        window.addEventListener('load', joinRoom);
+        window.addEventListener('beforeunload', leftRoom);
+
+        loadUser();
+        setInterval(loadUser, 2000);
     </script>
 
-    <script src="js/chatroom.js"></script>
+    <script>
+        /* AI Tools popup */
+        const btn_tools = document.getElementById('tools');
+        const tools_popup = document.getElementById('tools-popup');
+
+        btn_tools.addEventListener('click', () => {
+            tools_popup.classList.toggle('show');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!btn_tools.contains(e.target) && !tools_popup.contains(e.target)) {
+                tools_popup.classList.remove('show');
+            }
+        });
+
+        /* AI Tools clicked */
+        const btn_tools_automsg = document.getElementById('auto-chat');
+        const btn_tools_summarize = document.getElementById('summarize');
+
+        btn_tools_automsg.addEventListener('click', (e) => {
+            tools_popup.classList.remove('show');
+        });
+
+        btn_tools_summarize.addEventListener('click', (e) => {
+            tools_popup.classList.remove('show');
+            ai_summarize()
+            .then(result => {
+                DBmessage(result);
+            })
+            .catch(error => {
+                console.log(error);
+            });
+        });
+
+        /* AI prompt */
+        async function ai_summarize() {
+            try {
+
+                const response = await fetch('database_loadallmessage.php?roomid=<?php echo $roomid; ?>');
+                const msg = await response.json();
+
+                let prompt = 'สรุปบทสนทนาต่อไปนี้ให้เรียบง่ายเป็นภาษาไทย\n\n';
+                msg.data.forEach(item => {
+                    prompt += `${item['nickname']}: ${item['message']}\n`;
+                });
+
+                const fdata = new FormData();
+                fdata.append('prompt', prompt);
+
+                const ai = await fetch('ai.php', {
+                    method: 'POST',
+                    body: fdata
+                });
+
+                const result = await ai.json();
+                return result.ai_response;
+            }
+            catch(error) {
+                console.log(`ERROR: ${error}`);
+            }
+        }
+
+    </script>
     <script src="js/theme-load-regis.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
