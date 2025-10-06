@@ -1,5 +1,4 @@
-<!-- <?php
-
+<?php
     session_start();
 
     if (!isset($_SESSION['userid'])) {
@@ -27,10 +26,7 @@
     catch (Exception $e) {
         die('ERROR: '. $e->getMessage());
     }
-
-
-?> -->
-
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,89 +36,40 @@
     <link rel="stylesheet" href="style/chatroom.css">
 </head>
 <body>
-    
     <div class="chatroom">
         <div class="user-group">
-            
-            <!-- <div class="user-status">
-                <p></p>
-            </div>
-            <hr> -->
-            <!-- <div class="user owner">
-                <span class="profile"></span>
-                <span class="username">Exma</span>
-                <span class="owner-tag">(Owner)</span>
-            </div>
-            <div class="user">
-                <div class="profile"></div>
-                <div class="username">XYJoy</div>
-            </div>
-            <div class="user">
-                <div class="profile"></div>
-                <div class="username">Jojo</div>
-            </div>
-            <div class="user">
-                <div class="profile"></div>
-                <div class="username">Sigma</div>
-            </div>
-            <div class="user">
-                <div class="profile"></div>
-                <div class="username">GOD</div>
-            </div> -->
-
         </div>
         <div class="chat-group">
             <div class="title">
-                
                 <a href="index.php" id="leave">Leave</a>
                 <div class="chatroom-name">
                     <?php echo '#'. $roomid . ' '. $room_data['name']; ?>
                 </div>
-
             </div>
             <div class="message-group">
-
-                
-                
-                <!-- 
-                <div class="message-box left">
-                    <span class="username-message">XYJoy</span>
-                    <span class="message">Hello world</span>
-                    <span class="time">12:30</span>
-                </div>
-            
-                <div class="message-box right">
-                    <span class="username-message">Exma</span>
-                    <span class="message">Lorem ipsum dolor sit amet.</span>
-                    <span class="time">12:35</span>
-                </div>
-
-                <div class="message-box middle">
-                    <span class="message-mid">GOD has joined the server</span>
-                    <span class="time">12:38</span>
-                </div> 
-                -->
-                
-                <!-- AI TOOLS -->
-                 <div id="tools-popup">
+                <div id="tools-popup">
                     <button id="auto-chat">Autocomplete</button>
                     <button id="summarize">Summarize</button>
-                 </div>
-
+                </div>
+                <div id="change-msg">
+                    <p id="change-desc"></p>
+                    <button id="remove-msg">Remove</button>
+                </div>
             </div>
             <div class="chat-input">
-
                 <div id="tools">
                     <ion-icon name="sparkles"></ion-icon>
                 </div>
                 <input type="text" placeholder="Message" id="input-message">
-
             </div>
         </div>
     </div>
 
     <script>
         const message = document.getElementById('input-message');
+        const change_box = document.getElementById('change-msg');
+        let selectedMessageBox = null;
+        let selectedChatId = null;
 
         function DBmessage(value) {
             const fdata = new FormData();
@@ -148,35 +95,48 @@
                 message.value = '';
             }
         });
-        
-        /* Real-time message display */
-        function addMessage(msg, name, time, align) {
+
+        function addMessage(msg, name, time, align, chatid) {
             const messageGroup = document.querySelector('.message-group');
-    
             const msgbox = document.createElement('div');
             msgbox.classList.add('message-box');
             msgbox.classList.add(align);
-            
+            msgbox.dataset.chatid = chatid;
+
             if (align !== 'middle') {
                 const usermsg = document.createElement('span');
                 usermsg.classList.add('username-message');
                 usermsg.innerText = name;
                 msgbox.appendChild(usermsg);
             }
-            
+
             const message = document.createElement('span');
             message.classList.add('message');
             message.innerText = msg;
             msgbox.appendChild(message);
-            
+
             const msgtime = document.createElement('span');
             msgtime.classList.add('time');
             msgtime.innerText = time;
             msgbox.appendChild(msgtime);
 
             messageGroup.appendChild(msgbox);
-            
             messageGroup.scrollTop = messageGroup.scrollHeight;
+
+            msgbox.addEventListener('contextmenu', e => {
+                e.preventDefault();
+                if (align === 'right' && msgbox.contains(e.target)) {
+                    selectedMessageBox = msgbox;
+                    selectedChatId = chatid;
+                    change_box.classList.add('show');
+                    const changeDesc = document.getElementById('change-desc');
+                    changeDesc.innerText = `Delete: ${chatid}`;
+                } else {
+                    change_box.classList.remove('show');
+                    selectedMessageBox = null;
+                    selectedChatId = null;
+                }
+            });
         }
 
         let lastid = 0;
@@ -191,38 +151,29 @@
             })
             .then(response => response.json())
             .then(data => {
-
                 if (data.ok && data.data.length > 0) {
                     data.data.forEach(item => {
-
                         if (item['userid'] == <?php echo $userid; ?>) {
-                            addMessage(item['message'], item['nickname'], item['chated_at'], 'right');
+                            addMessage(item['message'], item['nickname'], item['chated_at'], 'right', item['chatid']);
+                        } else {
+                            addMessage(item['message'], item['nickname'], item['chated_at'], 'left', item['chatid']);
                         }
-                        else {
-                            addMessage(item['message'], item['nickname'], item['chated_at'], 'left');
-                        }
-
                         if (item['chatid'] > lastid) {
                             lastid = item['chatid'];
                         }
                     });
                 }
-
             })
             .catch(error => {
                 console.log(error);
             });
-
-
         }
 
         loadMessage();
         setInterval(loadMessage, 1000);
-        
-        /* Real-time user display */
+
         const userGroup = document.querySelector('.user-group');
         function addUser(name, imgurl, role) {
-
             const userbox = document.createElement('div');
             userbox.classList.add('user');
             let tag;
@@ -235,7 +186,7 @@
 
             const profileimg = document.createElement('span');
             profileimg.classList.add('profile');
-            profileimg.style.background = `url(\"${imgurl}\")`;
+            profileimg.style.background = `url("${imgurl}")`;
             profileimg.style.backgroundSize = 'cover';
             profileimg.style.backgroundPosition = 'center';
 
@@ -263,29 +214,22 @@
             .then(response => response.json())
             .then(data => {
                 userGroup.innerHTML = '';
-
-                /* Add user count */
                 const max = document.createElement('div');
                 max.classList.add('user-status');
-
                 const p_tag = document.createElement('p');
                 p_tag.innerText = `${data.data.length}/${data.data[0]['maximum']}`;
-                
                 max.appendChild(p_tag);
                 userGroup.appendChild(max);
                 userGroup.appendChild(document.createElement('hr'));
 
-                /* Add user list */
                 data.data.forEach(item => {
                     let role = '';
                     if (<?php echo $userid; ?> == item['ownerid'])
                         role = 'owner';
-
                     if (item['status'] == 'active') {
                         addUser(item['nickname'], item['userimage'], role);
                     }
                 });
-
             })
             .catch(error => {
                 console.log(error);
@@ -303,22 +247,17 @@
                 body: fdata
             })
             .then(response => response.json())
-            .then(data => {
-
-                /* console.log(data.message); */
-
-            })
+            .then(data => {})
             .catch(error => {
                 console.log(error);
             });
         }
-        
+
         function leftRoom() {
             const fdata = new FormData();
             fdata.append('roomid', <?php echo $roomid; ?>);
             fdata.append('userid', <?php echo $userid; ?>);
             fdata.append('action', 'left');
-            
             navigator.sendBeacon('database_member.php', fdata);
         }
 
@@ -327,10 +266,7 @@
 
         loadUser();
         setInterval(loadUser, 2000);
-    </script>
 
-    <script>
-        /* AI Tools popup */
         const btn_tools = document.getElementById('tools');
         const tools_popup = document.getElementById('tools-popup');
 
@@ -342,9 +278,21 @@
             if (!btn_tools.contains(e.target) && !tools_popup.contains(e.target)) {
                 tools_popup.classList.remove('show');
             }
+            if (!e.target.closest('.message-box') && !change_box.contains(e.target)) {
+                change_box.classList.remove('show');
+                selectedMessageBox = null;
+                selectedChatId = null;
+            }
         });
 
-        /* AI Tools clicked */
+        document.addEventListener('contextmenu', (e) => {
+            if (!e.target.closest('.message-box') && !change_box.contains(e.target)) {
+                change_box.classList.remove('show');
+                selectedMessageBox = null;
+                selectedChatId = null;
+            }
+        });
+
         const btn_tools_automsg = document.getElementById('auto-chat');
         const btn_tools_summarize = document.getElementById('summarize');
 
@@ -363,13 +311,10 @@
             });
         });
 
-        /* AI prompt */
         async function ai_summarize() {
             try {
-
                 const response = await fetch('database_loadallmessage.php?roomid=<?php echo $roomid; ?>');
                 const msg = await response.json();
-
                 let prompt = 'สรุปบทสนทนาต่อไปนี้ให้เรียบง่ายเป็นภาษาไทย\n\n';
                 msg.data.forEach(item => {
                     prompt += `${item['nickname']}: ${item['message']}\n`;
@@ -390,6 +335,34 @@
                 console.log(`ERROR: ${error}`);
             }
         }
+
+        const btn_remove_msg = document.getElementById('remove-msg');
+        btn_remove_msg.addEventListener('click', () => {
+            if (selectedChatId && selectedMessageBox) {
+                const fdata = new FormData();
+                fdata.append('chatid', selectedChatId);
+                fdata.append('userid', <?php echo $userid; ?>);
+
+                fetch('database_deletemessage.php', {
+                    method: 'POST',
+                    body: fdata
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        selectedMessageBox.remove();
+                        change_box.classList.remove('show');
+                        selectedMessageBox = null;
+                        selectedChatId = null;
+                    } else {
+                        console.log('Error deleting message:', data.message);
+                    }
+                })
+                .catch(error => {
+                    console.log('Error:', error);
+                });
+            }
+        });
 
     </script>
     <script src="js/theme-load-regis.js"></script>
