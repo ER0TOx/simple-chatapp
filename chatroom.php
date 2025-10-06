@@ -298,6 +298,14 @@
 
         btn_tools_automsg.addEventListener('click', (e) => {
             tools_popup.classList.remove('show');
+
+            ai_autocomplete()
+            .then(result => {
+                message.value += result;
+            })
+            .catch(error => {
+                console.log(error);
+            });
         });
 
         btn_tools_summarize.addEventListener('click', (e) => {
@@ -316,6 +324,30 @@
                 const response = await fetch('database_loadallmessage.php?roomid=<?php echo $roomid; ?>');
                 const msg = await response.json();
                 let prompt = 'สรุปบทสนทนาต่อไปนี้ให้เรียบง่ายเป็นภาษาไทย\n\n';
+                msg.data.forEach(item => {
+                    prompt += `${item['nickname']}: ${item['message']}\n`;
+                });
+
+                const fdata = new FormData();
+                fdata.append('prompt', prompt);
+
+                const ai = await fetch('ai.php', {
+                    method: 'POST',
+                    body: fdata
+                });
+
+                const result = await ai.json();
+                return result.ai_response;
+            }
+            catch(error) {
+                console.log(`ERROR: ${error}`);
+            }
+        }
+        async function ai_autocomplete() {
+            try {
+                const response = await fetch('database_loadallmessage.php?roomid=<?php echo $roomid; ?>');
+                const msg = await response.json();
+                let prompt = 'ต่อไปนี้คุณต้องสวมบทบาทเป็น <?php echo $_SESSION['nickname']; ?> ให้คุณต่อบททนาดังต่อไปนี้ ตอบกลับโดยมีแต่ข้อความไม่ต้องเอาชื่อนี้มาใส่หน้าข้อความและข้อความมีความเรียบง่ายและเหมาะสม\n\n';
                 msg.data.forEach(item => {
                     prompt += `${item['nickname']}: ${item['message']}\n`;
                 });
